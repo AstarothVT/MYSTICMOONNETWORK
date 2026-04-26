@@ -1,0 +1,229 @@
+/* Configuración General */
+:root {
+    --dorado: #FFD700;
+    --luna: #E0E0E0;
+    --lima: #32CD32;
+    --morado: #9B30FF;
+    --rojo-puro: #ff0000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('spawnlobby.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Espaciado */
+.section-padding { margin-bottom: 120px; }
+
+/* Header */
+header { padding: 40px 0; }
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+}
+
+.mystic { color: var(--dorado); }
+.moon { color: var(--luna); }
+.network { color: var(--lima); }
+
+/* Navegación - Rectángulo Redondeado */
+.nav-container {
+    background: rgba(155, 48, 255, 0.1);
+    border: 2px solid var(--morado);
+    padding: 12px 40px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+}
+
+nav ul { list-style: none; display: flex; gap: 30px; }
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+nav ul li a:hover { color: var(--lima); }
+
+/* HERO SECTION - BIENVENIDA */
+.hero {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 5.5rem;
+    font-family: 'Rajdhani';
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    margin-bottom: 15px;
+}
+
+.mystic-phrase {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--luna);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Cards y Streamer */
+.grid-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.card-img { width: 100%; border-radius: 15px; margin-bottom: 25px; }
+
+.streamer-special {
+    background: linear-gradient(145deg, #1a052d, #4b0082);
+    border: 3px solid var(--morado);
+}
+
+.rank-tag {
+    background: white;
+    color: var(--morado);
+    padding: 5px 25px;
+    border-radius: 20px;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.streamer-title {
+    font-size: 5rem;
+    font-family: 'Rajdhani';
+    text-shadow: 0 0 30px var(--morado);
+    margin-bottom: 20px;
+}
+
+/* Bosses - Rojo Parpadeante */
+.section-title {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 40px;
+    font-family: 'Rajdhani';
+}
+
+.blink-red {
+    color: var(--rojo-puro);
+    text-shadow: 0 0 20px var(--rojo-puro);
+    animation: blinker 1s linear infinite;
+}
+
+.bosses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+.boss-img-wrapper {
+    border-radius: 25px;
+    padding: 5px;
+    animation: borderBlink 1s linear infinite;
+}
+
+.boss-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.boss-card h4 { margin-top: 15px; font-size: 1.5rem; }
+
+@keyframes blinker { 50% { opacity: 0.3; } }
+
+@keyframes borderBlink {
+    0% { background: var(--rojo-puro); box-shadow: 0 0 15px var(--rojo-puro); }
+    50% { background: transparent; box-shadow: 0 0 0px transparent; }
+    100% { background: var(--rojo-puro); box-shadow: 0 0 15px var(--rojo-puro); }
+}
+
+/* Info Row */
+.info-box {
+    display: flex;
+    background: rgba(0,0,0,0.7);
+    margin-bottom: 40px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.info-box img { width: 450px; object-fit: cover; }
+.info-box .text { padding: 50px; }
+
+/* Crates */
+.crates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.crate-item img {
+    width: 100%;
+    border-radius: 20px;
+    border: 2px solid var(--lima);
+}
+
+/* Footer - Aquí está el Discord ahora */
+footer {
+    text-align: center;
+    padding: 100px 0;
+    background: linear-gradient(to top, rgba(0,0,0,1), transparent);
+}
+
+.footer-call {
+    font-family: 'Rajdhani';
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--dorado);
+}
+
+.btn-discord {
+    background: #7289da;
+    color: white;
+    text-decoration: none;
+    padding: 25px 60px;
+    border-radius: 60px;
+    font-weight: 800;
+    font-size: 1.8rem;
+    display: inline-block;
+    transition: 0.4s;
+    box-shadow: 0 0 20px rgba(114, 137, 218, 0.4);
+}
+
+.btn-discord:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px #7289da;
+}
+
+.footer-copy { margin-top: 50px; opacity: 0.4; font-size: 0.8rem; }
